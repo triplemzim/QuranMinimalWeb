@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (val >= DAILY_GOAL) {
         // Goal achieved state
         goalBanner.innerHTML = `🎉 <strong>Daily Goal Achieved!</strong> Keep it up.`;
-        goalBanner.style.backgroundColor = 'rgba(16, 185, 129, 0.12)';
+        goalBanner.style.backgroundColor = 'var(--accent-emerald-glow)';
         goalBanner.style.borderColor = 'var(--accent-emerald)';
         goalBanner.style.color = 'var(--clr-emerald-400)';
 
@@ -191,8 +191,8 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         // Goal not met state
         goalBanner.innerHTML = `Goal: Read <span>5 Ayahs</span>. You read: <span id="widget-read-count">${val}</span>`;
-        goalBanner.style.backgroundColor = 'rgba(16, 185, 129, 0.05)';
-        goalBanner.style.borderColor = 'rgba(16, 185, 129, 0.15)';
+        goalBanner.style.backgroundColor = 'hsla(150, 20%, 46%, 0.05)';
+        goalBanner.style.borderColor = 'hsla(150, 20%, 46%, 0.15)';
         goalBanner.style.color = 'var(--text-secondary)';
 
         // Re-get elements inside innerHTML
