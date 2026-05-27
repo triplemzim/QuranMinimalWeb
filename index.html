@@ -30,8 +30,14 @@
         <a href="#privacy" class="nav-link">Privacy</a>
       </nav>
       <a href="#download" class="btn-nav">Get App</a>
-    </div>
+      <button class="nav-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
   </header>
+
+
 
   <main>
     <!-- --- Hero Section --- -->
@@ -130,6 +136,13 @@
               <div class="sim-gesture-hint">
                 <span class="sim-gesture-icon">↔️</span>
                 <span>Swipe or use arrows to explore</span>
+              </div>
+
+              <!-- Indicator Dots inside phone -->
+              <div class="sim-screenshot-indicators">
+                <span class="sim-dot active" data-index="0" role="button" aria-label="Screenshot 1"></span>
+                <span class="sim-dot" data-index="1" role="button" aria-label="Screenshot 2"></span>
+                <span class="sim-dot" data-index="2" role="button" aria-label="Screenshot 3"></span>
               </div>
               
             </div>
@@ -481,6 +494,40 @@
       </div>
     </div>
   </footer>
+
+  <!-- --- Floating Bottom Tab Bar Navigation (Mobile Only) --- -->
+  <nav class="mobile-tab-bar" aria-label="Mobile Bottom Navigation">
+    <a href="#hero" class="tab-item active" data-target="hero">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="#why-minimal" class="tab-item" data-target="why-minimal">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 16v-4"/>
+        <path d="M12 8h.01"/>
+      </svg>
+      <span>Philosophy</span>
+    </a>
+    <a href="#habit-tracker" class="tab-item" data-target="habit-tracker">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"/>
+        <path d="m19 9-5 5-4-4-3 3"/>
+      </svg>
+      <span>Habits</span>
+    </a>
+    <a href="#download" class="tab-item download-tab" data-target="download">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" x2="12" y1="15" y2="3"/>
+      </svg>
+      <span>Get App</span>
+    </a>
+  </nav>
 
   <!-- Scripts -->
   <script src="app.js"></script>

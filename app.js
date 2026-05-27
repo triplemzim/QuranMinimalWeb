@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const gestureHint = document.querySelector('.sim-gesture-hint');
   const screenshotContainer = document.querySelector('.sim-screenshot-container');
 
+  const screenshotDots = document.querySelectorAll('.sim-screenshot-indicators .sim-dot');
+
   let activeIndex = 0;
   const totalScreens = screenshots.length;
 
@@ -22,23 +24,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     screenshots.forEach((ss, idx) => {
-      if (idx === index) {
-        ss.classList.add('active');
-      } else {
-        ss.classList.remove('active');
+      if (ss) {
+        if (idx === index) {
+          ss.classList.add('active');
+        } else {
+          ss.classList.remove('active');
+        }
       }
     });
 
-
+    // Update indicator dots active class
+    screenshotDots.forEach((dot, idx) => {
+      if (dot) {
+        if (idx === index) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      }
+    });
 
     activeIndex = index;
     
     // Disable navigation buttons if at bounds
-    prevArrow.style.opacity = activeIndex === 0 ? '0.3' : '1';
-    prevArrow.style.pointerEvents = activeIndex === 0 ? 'none' : 'auto';
+    if (prevArrow) {
+      prevArrow.style.opacity = activeIndex === 0 ? '0.3' : '1';
+      prevArrow.style.pointerEvents = activeIndex === 0 ? 'none' : 'auto';
+    }
     
-    nextArrow.style.opacity = activeIndex === totalScreens - 1 ? '0.3' : '1';
-    nextArrow.style.pointerEvents = activeIndex === totalScreens - 1 ? 'none' : 'auto';
+    if (nextArrow) {
+      nextArrow.style.opacity = activeIndex === totalScreens - 1 ? '0.3' : '1';
+      nextArrow.style.pointerEvents = activeIndex === totalScreens - 1 ? 'none' : 'auto';
+    }
   }
 
   // Navigate forward
@@ -66,8 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
       navigatePrev();
     });
   }
-
-
 
   // Touch Swipe Gesture Support (Horizontal left/right panning logic)
   let touchStartX = 0;
@@ -100,7 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keyboard navigation support when focused in active area
   document.addEventListener('keydown', (e) => {
-    // Only capture arrows if user is looking at the simulator segment
     const heroSection = document.getElementById('hero');
     if (!heroSection) return;
     
@@ -116,6 +130,13 @@ document.addEventListener('DOMContentLoaded', () => {
         navigatePrev();
       }
     }
+  });
+
+  // Set up click handlers for indicator dots
+  screenshotDots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      showScreen(idx);
+    });
   });
 
   // Initialize first screenshot (active Home)
@@ -141,24 +162,23 @@ document.addEventListener('DOMContentLoaded', () => {
     slider.addEventListener('input', (e) => {
       const val = parseInt(e.target.value, 10);
       
-      // 1. Update text fields
+      // Update labels
       sliderValLabel.textContent = `${val} / 10`;
-      readCountText.textContent = `${val}`;
+      if (readCountText) readCountText.textContent = `${val}`;
 
-      // 2. Scale today's progress bar (height out of 80px max block-size inside the flex wrapper)
-      // Visual slider maps from 0 to 10. 10 Ayahs = 100% bar height.
+      // Update Sunday bar height in the progress graph
       const barHeightPercent = val * 10;
-      todayBar.style.blockSize = `${barHeightPercent}%`;
+      if (todayBar) todayBar.style.blockSize = `${barHeightPercent}%`;
 
-      // 3. Goal Achievement State Logic
+      // Goal status styling logic
       if (val >= DAILY_GOAL) {
-        // Goal achieved!
+        // Goal achieved state
         goalBanner.innerHTML = `🎉 <strong>Daily Goal Achieved!</strong> Keep it up.`;
         goalBanner.style.backgroundColor = 'rgba(16, 185, 129, 0.12)';
         goalBanner.style.borderColor = 'var(--accent-emerald)';
         goalBanner.style.color = 'var(--clr-emerald-400)';
 
-        // Increment streak counter
+        // Highlight streak flame
         streakNumLabel.textContent = `${BASE_STREAK + 1}`;
         streakBox.style.borderColor = 'rgba(245, 158, 11, 0.4)';
         streakBox.style.backgroundColor = 'rgba(245, 158, 11, 0.15)';
@@ -167,41 +187,44 @@ document.addEventListener('DOMContentLoaded', () => {
         streakIcon.style.transition = 'transform 0.2s ease';
         streakBox.style.boxShadow = '0 0 15px rgba(245, 158, 11, 0.2)';
         
-        // Add animated glow to bar
-        todayBar.classList.add('completed');
+        if (todayBar) todayBar.classList.add('completed');
       } else {
-        // Goal not met yet
+        // Goal not met state
         goalBanner.innerHTML = `Goal: Read <span>5 Ayahs</span>. You read: <span id="widget-read-count">${val}</span>`;
         goalBanner.style.backgroundColor = 'rgba(16, 185, 129, 0.05)';
         goalBanner.style.borderColor = 'rgba(16, 185, 129, 0.15)';
         goalBanner.style.color = 'var(--text-secondary)';
 
-        // Re-get the span that we just wiped with innerHTML
+        // Re-get elements inside innerHTML
         const readSpan = document.getElementById('widget-read-count');
         if (readSpan) readSpan.textContent = `${val}`;
 
-        // Revert streak counter
+        // Reset streak flame
         streakNumLabel.textContent = `${BASE_STREAK}`;
         streakBox.style.borderColor = 'rgba(245, 158, 11, 0.2)';
         streakBox.style.backgroundColor = 'rgba(245, 158, 11, 0.08)';
         streakIcon.style.transform = 'scale(1) rotate(0deg)';
         streakBox.style.boxShadow = 'none';
         
-        todayBar.classList.remove('completed');
+        if (todayBar) todayBar.classList.remove('completed');
       }
     });
 
-    // Fire event once on page load to sync bar graph height
+    // Fire initial sync
     slider.dispatchEvent(new Event('input'));
   }
 
 
   /* ==========================================================================
-     3. STICKY NAVBAR GLOW SCROLL LISTENER
+     3. NAVBAR SCROLL LISTENER
      ========================================================================== */
   const navbar = document.querySelector('.navbar');
+
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 30) {
+    const scrollY = window.scrollY;
+    
+    // Header visual scroll effect
+    if (scrollY > 30) {
       navbar.style.background = 'rgba(7, 10, 19, 0.85)';
       navbar.style.borderBlockEndColor = 'rgba(255, 255, 255, 0.05)';
     } else {
@@ -209,5 +232,67 @@ document.addEventListener('DOMContentLoaded', () => {
       navbar.style.borderBlockEndColor = 'var(--glass-border)';
     }
   }, { passive: true });
+
+
+  /* ==========================================================================
+     4. BOTTOM TAB BAR ACTIVE HIGHLIGHT & SCROLL SPY
+     ========================================================================== */
+  const tabItems = document.querySelectorAll('.mobile-tab-bar .tab-item');
+
+  // Smooth scroll click handler for Bottom Tab Bar
+  tabItems.forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      const targetId = tab.getAttribute('data-target');
+      const targetSection = document.getElementById(targetId);
+      
+      if (targetSection) {
+        e.preventDefault();
+        
+        // Optimistic active highlights update
+        tabItems.forEach(item => item.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Scroll smoothly to target section
+        targetSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // IntersectionObserver to update tab highlight state as page scrolls
+  const observerOptions = {
+    root: null,
+    rootMargin: '-30% 0px -45% 0px', // detects intersecting elements in middle viewport
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        if (!id) return;
+        
+        tabItems.forEach(item => {
+          if (item.getAttribute('data-target') === id) {
+            item.classList.add('active');
+          } else {
+            item.classList.remove('active');
+          }
+        });
+      }
+    });
+  }, observerOptions);
+
+  // Observe all main target sections
+  const observedSections = [
+    document.getElementById('hero'),
+    document.getElementById('why-minimal'),
+    document.getElementById('habit-tracker'),
+    document.getElementById('features'),
+    document.getElementById('download')
+  ];
+
+  observedSections.forEach(section => {
+    if (section) observer.observe(section);
+  });
 
 });
