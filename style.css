@@ -827,6 +827,13 @@
     align-items: center;
   }
 
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    align-items: stretch;
+  }
+
   .habit-card {
     background: var(--bg-surface);
     border: 1px solid var(--glass-border);
@@ -1418,6 +1425,10 @@
   .interactive-grid {
     grid-template-columns: 1fr 1fr;
     gap: var(--space-lg);
+  }
+
+  .philosophy-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
 
   .privacy-callout-card {
