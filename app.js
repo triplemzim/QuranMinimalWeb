@@ -1,4 +1,23 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const menuButton = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('primary-links');
+  if (menuButton && menu) {
+    const setMenu = (open) => {
+      menuButton.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('is-open', open);
+    };
+    menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+  }
+
 
   /* ==========================================================================
      1. MOBILE SCREEN CAROUSEL SIMULATOR (Real Play Store Screenshots)

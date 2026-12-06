@@ -1530,3 +1530,10 @@
     animation: none !important;
   }
 }
+
+/* Shared mobile navigation, including the privacy page. */
+.nav-toggle { background: transparent; border: 1px solid var(--glass-border); border-radius: 8px; padding: 10px; color: var(--text-primary); }
+.hamburger-bar { display: block; width: 20px; height: 2px; background: currentColor; margin: 4px 0; }
+@media (max-width: 1023px) {
+  .nav-links.is-open { display: flex; flex-direction: column; gap: 16px; position: absolute; top: 100%; left: 0; right: 0; padding: 24px; background: var(--clr-slate-950); border-bottom: 1px solid var(--glass-border); }
+}

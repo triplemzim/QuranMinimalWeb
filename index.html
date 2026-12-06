@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Quran Minimal — Build a peaceful, lifelong Quran reading habit. Enjoy a distraction-free, one-ayah-at-a-time vertical swipe reading experience designed for daily spiritual consistency.">
-  <meta name="keywords" content="Quran app, minimal Quran, Islamic habits, Quran daily goal, swipe Quran, offline-ready Quran, distraction free Quran, Quran translation">
+  <meta name="keywords" content="Quran app, minimal Quran, Islamic habits, Quran daily goal, swipe Quran, daily Quran reading, distraction free Quran, Quran translation">
   <title>Quran Minimal — Built for Habit. Distraction-Free Quran Companion</title>
   
   <!-- Favicon -->
@@ -22,7 +22,7 @@
         <img src="assets/icon.png" alt="Quran Minimal App Icon">
         <span>Quran Minimal</span>
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <nav class="nav-links" id="primary-links" aria-label="Primary Navigation">
         <a href="#why-minimal" class="nav-link">Philosophy</a>
         <a href="#features" class="nav-link">Features</a>
         <a href="#habit-tracker" class="nav-link">Habit Builder</a>
@@ -30,11 +30,12 @@
         <a href="#privacy" class="nav-link">Privacy</a>
       </nav>
       <a href="#download" class="btn-nav">Get App</a>
-      <button class="nav-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+      <button class="nav-toggle" aria-label="Toggle Navigation" aria-controls="primary-links" aria-expanded="false">
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
       </button>
+    </div>
   </header>
 
 
@@ -51,7 +52,7 @@
           <span class="section-tag">Nurture Your Daily Habit</span>
           <h1 class="hero-title">Quran Minimal<br><span>Built for Habit.</span></h1>
           <p class="hero-description">
-            Build a peaceful, consistent relationship with the Quran. A vertical-swipe, one-ayah-at-a-time reading experience designed to remove overwhelm and keep you spiritually focused every day.
+            Make room for the Quran in your day. Swipe vertically between individual ayah cards that snap into place. Read the meaning on its own or alongside Arabic, and move forward at your own pace.
           </p>
           
           <div class="hero-actions">
@@ -59,7 +60,7 @@
               <span class="badge-label">Nurture Your Daily Quran Habit</span>
               <div class="badge-container">
                 <!-- App Store Badge Inline SVG -->
-                <a href="#download" class="store-badge-link" aria-label="Download on the App Store">
+                <a href="https://apps.apple.com/app/id6802686222" class="store-badge-link" aria-label="Download on the App Store">
                   <svg class="store-badge" viewBox="0 0 135 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="135" height="40" rx="6" fill="black"/>
                     <rect x="0.5" y="0.5" width="134" height="39" rx="5.5" stroke="#A1A1A1" stroke-opacity="0.2"/>
@@ -98,16 +99,16 @@
           
           <div class="hero-stats">
             <div class="stat-item">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Privacy First (No Tracking)</span>
+              <span class="stat-number">Your Pace</span>
+              <span class="stat-label">A Daily Reading Routine</span>
             </div>
             <div class="stat-item">
               <span class="stat-number">1</span>
               <span class="stat-label">Ayah At A Time Focus</span>
             </div>
             <div class="stat-item">
-              <span class="stat-number">Offline-Ready</span>
-              <span class="stat-label">Read Anytime, Anywhere</span>
+              <span class="stat-number">Meaning First</span>
+              <span class="stat-label">Translation-Only Reading</span>
             </div>
           </div>
         </div>
@@ -161,7 +162,7 @@
           <span class="section-tag">Our Core Philosophy</span>
           <h2 class="section-title">Why a Minimalist Quran App?</h2>
           <p class="section-subtitle">
-            Traditional Quran apps display wall-to-wall arabic blocks, crowded tafsir logs, popups, and visual noise. This creates mental friction, making consistency difficult.
+            A small phone screen can be a calm place to read. Quran Minimal centers each reading session on one ayah and its meaning.
           </p>
         </div>
         
@@ -172,9 +173,9 @@
             <div class="feature-icon-wrapper feature-icon-gold">
               <span>📖</span>
             </div>
-            <h3 class="feature-card-title">Mimicking Print Layouts</h3>
+            <h3 class="feature-card-title">Room to Focus</h3>
             <p>
-              Most existing apps are designed to mimic a printed book. While excellent for scholars, cramming multi-column text, dense margins, and crowded tafsir notes onto a small phone screen creates massive visual fatigue and is not natively mobile-friendly.
+              Each ayah has its own reading card. Longer text scrolls inside the card, so you can finish the meaning before swiping to the next ayah.
             </p>
           </div>
 
@@ -185,7 +186,7 @@
             </div>
             <h3 class="feature-card-title">Native Mobile-First UX</h3>
             <p>
-              Instead of forcing static book layouts onto your phone, Quran Minimal is built from the ground up for mobile screens. Using modern mobile UX techniques, intuitive swipe navigation, and touch gestures, reflection becomes effortless.
+              Swipe up or down to move between ayahs, with each card snapping into place. Choose translation-only reading, Arabic, or both together to suit your reading session.
             </p>
           </div>
 
@@ -196,7 +197,7 @@
             </div>
             <h3 class="feature-card-title">One Single Ayah Focus</h3>
             <p>
-              Quran Minimal breaks down the barrier to reading by showing <strong>exactly one Ayah at a time</strong>. In just 20 seconds, you can open the app, read a single verse with its translation, and swipe onward. No overwhelm, no pressure.
+              Read <strong>one ayah at a time</strong>, with space to pause and reflect. Start with a few verses and build a routine that fits your day.
             </p>
           </div>
           
@@ -211,7 +212,7 @@
           <span class="section-tag">Psychology of Habit</span>
           <h2 class="section-title">Form a Habit That Sticks</h2>
           <p class="section-subtitle">
-            A small amount done consistently is better than a large amount done occasionally. Test our interactive habit tracker widget below to see how progress is celebrated in the app.
+            A small amount done consistently is better than a large amount done occasionally. Try the illustrative tracker below to explore a daily goal. This website demo is not connected to your app data.
           </p>
         </div>
         
@@ -229,7 +230,7 @@
             <ul class="footer-links" style="gap: var(--space-xs); margin-block-end: var(--space-md);">
               <li><span class="check-icon">✓</span> <strong>7-Day Visual Feedback</strong>: Real-time progress bars.</li>
               <li><span class="check-icon">✓</span> <strong>Low-Barrier Goals</strong>: Set a goal as small as 1 Ayah a day.</li>
-              <li><span class="check-icon">✓</span> <strong>Instant Resume</strong>: Opens exactly to the verse you swiped to yesterday.</li>
+              <li><span class="check-icon">✓</span> <strong>Instant Resume</strong>: Continue from your saved reading position.</li>
             </ul>
           </div>
           
@@ -339,7 +340,7 @@
           </div>
           <h3 class="feature-card-title">Smart Caching</h3>
           <p>
-            Opening any Surah downloads and caches its translations instantly using local SQLite. Enjoy seamless, lightning-fast reading whether online or offline.
+            Translations are saved on your device after loading. Load the surahs and translation you want before going offline. Recitation and Understand need an internet connection.
           </p>
         </article>
 
@@ -357,53 +358,16 @@
       </div>
     </section>
 
-    <!-- --- Comparison Section --- -->
     <section id="compare" class="container">
       <div class="section-header">
-        <span class="section-tag">Direct Comparison</span>
-        <h2 class="section-title">How Quran Minimal Differs</h2>
-        <p class="section-subtitle">
-          We built this because traditional apps are optimized for deep scholarly study, leaving simple habit builders left behind in noisy features.
-        </p>
+        <span class="section-tag">Designed for Your Routine</span>
+        <h2 class="section-title">A Reading Experience That Fits Your Phone</h2>
+        <p class="section-subtitle">Choose how you read, keep your place, and return to the ayahs you want to revisit.</p>
       </div>
-      
-      <div class="comparison-wrapper">
-        <table class="comparison-table">
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>Other Quran Apps</th>
-              <th>Quran Minimal</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="comparison-feature-name">Layout Density</td>
-              <td>Dense pages of 15+ lines (High fatigue)</td>
-              <td><span class="badge-app-advantage">Single-Ayah focus card</span></td>
-            </tr>
-            <tr>
-              <td class="comparison-feature-name">Data Caching</td>
-              <td>Constantly fetches translations via APIs</td>
-              <td><span class="badge-app-advantage">On-demand SQLite caching</span></td>
-            </tr>
-            <tr>
-              <td class="comparison-feature-name">Habit Celebrations</td>
-              <td>Vague history stats or none</td>
-              <td><span class="badge-app-advantage">7-day interactive streak bars</span></td>
-            </tr>
-            <tr>
-              <td class="comparison-feature-name">Third-Party Tracking</td>
-              <td>Often loaded with ad networks &amp; SDKs</td>
-              <td><span class="badge-app-advantage">Zero tracking / No SDK ads</span></td>
-            </tr>
-            <tr>
-              <td class="comparison-feature-name">Arabic Script Toggle</td>
-              <td>Permanently on/off</td>
-              <td><span class="badge-app-advantage">Instant single-tap card toggle</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="features-grid">
+        <article class="glass-card"><h3 class="feature-card-title">Focus on the Meaning</h3><p>Read the translation on its own, Arabic on its own, or both together. Adjust text sizes for comfortable reading.</p></article>
+        <article class="glass-card"><h3 class="feature-card-title">Save What Matters</h3><p>Bookmark ayahs and organize them into collections to return to later.</p></article>
+        <article class="glass-card"><h3 class="feature-card-title">Build Your Routine</h3><p>Set a daily reading goal and review your reading history and progress over time.</p></article>
       </div>
     </section>
 
@@ -412,9 +376,9 @@
       <div class="privacy-callout-card">
         <div class="privacy-callout-content">
           <span class="section-tag">Your Data is Yours</span>
-          <h2 class="privacy-callout-title">Tracker-Free. Ad-Free. Safe.</h2>
+          <h2 class="privacy-callout-title">Reading Without an Account</h2>
           <p class="privacy-callout-text">
-            We are deeply committed to maintaining a sacred space for your worship. We collect absolutely zero tracking codes, host no advertising sdk banners, and store your goals and bookmarks directly in your local device storage.
+            You can read without signing in. Reading progress, bookmarks, and preferences are stored on your device. Optional sign-in and reminders use online services; our privacy policy explains what is shared.
           </p>
           <a href="privacy.html" class="btn-secondary">Read Privacy Policy</a>
         </div>
@@ -427,12 +391,12 @@
       <div class="container">
         <h2 class="cta-title">Start Your Consistent Habit Today</h2>
         <p class="cta-text">
-          Available completely free on iOS and Android. Download now and start reading in seconds.
+          Available on iOS and Android. Choose your store and start your reading routine.
         </p>
         
         <div class="badge-container cta-badges">
           <!-- App Store Badge -->
-          <a href="#" class="store-badge-link" aria-label="Download on the App Store">
+          <a href="https://apps.apple.com/app/id6802686222" class="store-badge-link" aria-label="Download on the App Store">
             <svg class="store-badge" viewBox="0 0 135 40" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="135" height="40" rx="6" fill="black"/>
               <rect x="0.5" y="0.5" width="134" height="39" rx="5.5" stroke="#A1A1A1" stroke-opacity="0.2"/>
